@@ -1,0 +1,26 @@
+# Render Blueprint — creates the web service from this repo.
+# The database lives on Neon (free, does not expire); paste its connection string as DATABASE_URL.
+services:
+  - type: web
+    name: smart-finance
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '22'
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: 'true'
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: 'true'
+      - key: ANTHROPIC_API_KEY
+        sync: false

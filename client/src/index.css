@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+
+/*
+ * Design tokens.
+ * Forest  — the "vault" colour: navigation, primary actions, the balance band.
+ * Saffron — used sparingly for the one thing that matters most on a screen (money left, focus).
+ * Leaf / Coral — income and expense. Never used decoratively, so colour always means something.
+ */
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-forest-950: #0b241c;
+  --color-forest-900: #123c2f;
+  --color-forest-800: #1a4f3e;
+  --color-forest-700: #24654f;
+  --color-forest-100: #dfeae4;
+  --color-forest-50: #eef4f0;
+
+  --color-saffron: #f2a93b;
+  --color-saffron-soft: #fdf1dc;
+
+  --color-paper: #f4f6f3;
+  --color-ink: #172420;
+  --color-muted: #5f6f69;
+  --color-line: #dde4df;
+
+  --color-leaf: #2e8b57;
+  --color-leaf-soft: #e4f3ea;
+  --color-coral: #d9534f;
+  --color-coral-soft: #fbe9e8;
+  --color-amber: #b7791f;
+  --color-amber-soft: #fbf0dc;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper text-ink font-sans;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  /* All money is shown with tabular figures so columns of numbers line up. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+}
+
+/* Reusable component classes (Tailwind v4 @utility so they can be composed with @apply). */
+@utility panel {
+  @apply bg-white border border-line rounded-xl;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+@utility btn-primary {
+  @apply btn bg-forest-900 text-white hover:bg-forest-800;
+}
+@utility btn-secondary {
+  @apply btn bg-white text-ink border border-line hover:bg-forest-50;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-forest-50 hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn bg-coral text-white hover:bg-[#c2403c];
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-100;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-ink;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

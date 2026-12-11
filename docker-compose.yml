@@ -1,0 +1,28 @@
+# Run the whole stack locally with one command:  docker compose up --build
+# Then open http://localhost:4000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: finance
+    ports: ['5432:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 3s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/finance
+      JWT_SECRET: local-docker-secret-change-me-0123456789abcdef
+      PORT: 4000
+      # Cookies are marked Secure in production; browsers accept them on http://localhost.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ['4000:4000']
+volumes:
+  pgdata:

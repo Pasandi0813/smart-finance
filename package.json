@@ -1,0 +1,27 @@
+{
+  "name": "smart-finance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart Personal Finance Management System — React + Node.js + PostgreSQL",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "migrate": "npm run migrate -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "seed:prod": "node server/dist/db/seed.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
