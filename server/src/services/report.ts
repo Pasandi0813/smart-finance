@@ -46,7 +46,7 @@ export async function buildMonthlyReport(uid: number, month: string, currency: s
 
 type Report = Awaited<ReturnType<typeof buildMonthlyReport>>;
 
-const C = { primary: '#123c2f', text: '#0f172a', muted: '#64748b', line: '#e2e8f0', green: '#059669', red: '#dc2626', amber: '#d97706', bg: '#f8fafc' };
+const C = { primary: '#2f8475', text: '#0f172a', muted: '#64748b', line: '#e2e8f0', green: '#059669', red: '#dc2626', amber: '#d97706', bg: '#f8fafc' };
 
 /** Render the report as a downloadable A4 PDF. */
 export function renderReportPdf(r: Report, userName: string): PDFKit.PDFDocument {
@@ -66,7 +66,7 @@ export function renderReportPdf(r: Report, userName: string): PDFKit.PDFDocument
 
   // Header band
   doc.rect(0, 0, doc.page.width, 110).fill(C.primary);
-  doc.fillColor('#f2a93b').font('Helvetica-Bold').fontSize(22).text('Smart Finance', 48, 34);
+  doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(22).text('Smart Finance', 48, 34);
   doc.fillColor('#ffffff');
   doc.font('Helvetica').fontSize(12).text(`Monthly Financial Report · ${monthLabel(r.month)}`, 48, 64);
   doc.fontSize(9).text(`Prepared for ${userName} · Generated ${new Date(r.generatedAt).toLocaleDateString('en-GB')}`, 48, 82);

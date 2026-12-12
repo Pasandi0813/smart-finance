@@ -36,34 +36,34 @@ export default function Landing() {
           </div>
 
           {/* Product moment: a realistic month-at-a-glance */}
-          <div className="rounded-3xl bg-forest-900 p-7 text-white shadow-2xl shadow-forest-900/20">
+          <div className="rounded-3xl bg-band p-7 text-ink shadow-xl shadow-forest-900/10">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-sm text-forest-100/70">Left to spend in December</p>
-                <p className="num mt-1 font-display text-5xl font-semibold text-saffron">LKR 23,130</p>
+                <p className="text-sm text-muted">Left to spend in December</p>
+                <p className="num mt-1 font-display text-5xl font-semibold text-forest-900">LKR 23,130</p>
               </div>
-              <span className="rounded-full bg-white/10 px-3 py-1 text-xs">Day 11 of 31</span>
+              <span className="rounded-full bg-white/70 px-3 py-1 text-xs">Day 11 of 31</span>
             </div>
             <ul className="mt-8 space-y-4">
               {[
                 { name: 'Food & Dining', spent: 18700, limit: 40000, color: '#f97316' },
                 { name: 'Transport', spent: 9100, limit: 12000, color: '#3b82f6' },
-                { name: 'Shopping', spent: 28500, limit: 20000, color: '#ff8f8b' },
+                { name: 'Shopping', spent: 28500, limit: 20000, color: '#d9534f' },
               ].map((b) => (
                 <li key={b.name}>
                   <div className="num mb-1.5 flex justify-between text-sm">
                     <span>{b.name}</span>
-                    <span className="text-forest-100/70">{b.spent.toLocaleString()} / {b.limit.toLocaleString()}</span>
+                    <span className="text-muted">{b.spent.toLocaleString()} / {b.limit.toLocaleString()}</span>
                   </div>
-                  <div className="h-2 rounded-full bg-white/10">
+                  <div className="h-2 rounded-full bg-white/80">
                     <div className="h-2 rounded-full" style={{ width: `${Math.min(100, (b.spent / b.limit) * 100)}%`, background: b.color }} />
                   </div>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex gap-3 rounded-xl bg-white/[0.07] p-4">
-              <Sparkles size={18} className="mt-0.5 shrink-0 text-saffron" />
-              <p className="text-sm text-forest-100/90">Shopping is 240% higher than last month. Keep daily spending under LKR 1,157 to finish within budget.</p>
+            <div className="mt-8 flex gap-3 rounded-xl bg-white/70 p-4">
+              <Sparkles size={18} className="mt-0.5 shrink-0 text-forest-900" />
+              <p className="text-sm text-ink/85">Shopping is 240% higher than last month. Keep daily spending under LKR 1,157 to finish within budget.</p>
             </div>
           </div>
         </section>

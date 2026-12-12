@@ -17,7 +17,7 @@ function Ring({ percent, color }: { percent: number; color: string }) {
   const c = 2 * Math.PI * r;
   return (
     <svg viewBox="0 0 80 80" className="h-20 w-20 -rotate-90" aria-hidden>
-      <circle cx="40" cy="40" r={r} fill="none" stroke="#eef4f0" strokeWidth="8" />
+      <circle cx="40" cy="40" r={r} fill="none" stroke="#eaf5f2" strokeWidth="8" />
       <circle cx="40" cy="40" r={r} fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - percent / 100)} className="transition-[stroke-dashoffset] duration-700" />
     </svg>
   );

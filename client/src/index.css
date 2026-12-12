@@ -5,29 +5,32 @@
 @import '@fontsource/ibm-plex-sans/600.css';
 
 /*
- * Design tokens.
- * Forest  — the "vault" colour: navigation, primary actions, the balance band.
- * Saffron — used sparingly for the one thing that matters most on a screen (money left, focus).
+ * Design tokens — "Seafoam" palette: calm, soft and light.
+ * forest-*  — seafoam/teal scale: primary buttons, links, charts.
+ * mist/band — the light seafoam panels (sidebar, balance band) with dark text.
+ * saffron   — soft honey, used sparingly (budget line, warnings).
  * Leaf / Coral — income and expense. Never used decoratively, so colour always means something.
  */
 @theme {
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
 
-  --color-forest-950: #0b241c;
-  --color-forest-900: #123c2f;
-  --color-forest-800: #1a4f3e;
-  --color-forest-700: #24654f;
-  --color-forest-100: #dfeae4;
-  --color-forest-50: #eef4f0;
+  --color-forest-950: #1f3d38;
+  --color-forest-900: #2f8475;
+  --color-forest-800: #276f63;
+  --color-forest-700: #2a7a6c;
+  --color-forest-100: #d6ece7;
+  --color-forest-50: #eaf5f2;
 
-  --color-saffron: #f2a93b;
-  --color-saffron-soft: #fdf1dc;
+  --color-saffron: #dfa24a;
+  --color-saffron-soft: #fbf1e1;
 
-  --color-paper: #f4f6f3;
-  --color-ink: #172420;
-  --color-muted: #5f6f69;
-  --color-line: #dde4df;
+  --color-paper: #f3f8f7;
+  --color-mist: #ddefeb;
+  --color-band: #d6ece7;
+  --color-ink: #1f3d38;
+  --color-muted: #5b716d;
+  --color-line: #dce9e6;
 
   --color-leaf: #2e8b57;
   --color-leaf-soft: #e4f3ea;
@@ -56,7 +59,7 @@
     font-variant-numeric: tabular-nums;
   }
   :focus-visible {
-    outline: 2px solid var(--color-saffron);
+    outline: 2px solid var(--color-forest-900);
     outline-offset: 2px;
   }
 }

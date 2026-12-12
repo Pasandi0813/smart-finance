@@ -74,9 +74,9 @@ export default function Reports() {
         <Skeleton className="h-[600px]" />
       ) : (
         <article className="panel mx-auto max-w-3xl overflow-hidden print:border-0">
-          <header className="bg-forest-900 px-8 py-7 text-white">
-            <p className="text-sm text-forest-100/70">Monthly financial report</p>
-            <h2 className="mt-1 text-3xl font-semibold text-white">{monthLabel(month)}</h2>
+          <header className="bg-band px-8 py-7 text-ink">
+            <p className="text-sm text-muted">Monthly financial report</p>
+            <h2 className="mt-1 text-3xl font-semibold text-ink">{monthLabel(month)}</h2>
           </header>
 
           <div className="space-y-8 px-8 py-7">

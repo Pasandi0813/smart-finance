@@ -33,9 +33,9 @@ export function Logo({ light }: { light?: boolean }) {
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { user, logout } = useAuth();
   return (
-    <div className="flex h-full flex-col bg-forest-900 px-4 py-6 text-forest-100">
+    <div className="flex h-full flex-col bg-mist px-4 py-6 text-ink">
       <div className="px-2">
-        <Logo light />
+        <Logo />
       </div>
       <nav className="mt-10 flex-1 space-y-1" aria-label="Main">
         {NAV.map(({ to, label, icon: Icon }) => (
@@ -46,7 +46,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             className={({ isActive }) =>
               clsx(
                 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                isActive ? 'bg-forest-800 text-white shadow-[inset_3px_0_0_var(--color-saffron)]' : 'text-forest-100/75 hover:bg-forest-800/60 hover:text-white',
+                isActive ? 'bg-white text-ink shadow-[inset_3px_0_0_var(--color-forest-900)]' : 'text-ink/70 hover:bg-white/60 hover:text-ink',
               )
             }
           >
@@ -55,16 +55,16 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </NavLink>
         ))}
       </nav>
-      <div className="mt-6 border-t border-forest-800 pt-4">
+      <div className="mt-6 border-t border-forest-900/15 pt-4">
         <div className="flex items-center gap-3 px-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-saffron font-display font-semibold text-forest-950">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest-900 font-display font-semibold text-white">
             {user?.name.charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-white">{user?.name}</p>
-            <p className="truncate text-xs text-forest-100/60">{user?.email}</p>
+            <p className="truncate text-sm font-medium text-ink">{user?.name}</p>
+            <p className="truncate text-xs text-muted">{user?.email}</p>
           </div>
-          <button onClick={logout} className="rounded-lg p-2 text-forest-100/70 hover:bg-forest-800 hover:text-white" aria-label="Log out" title="Log out">
+          <button onClick={logout} className="rounded-lg p-2 text-muted hover:bg-white hover:text-ink" aria-label="Log out" title="Log out">
             <LogOut size={17} />
           </button>
         </div>
@@ -88,16 +88,16 @@ export function AppLayout() {
         Skip to content
       </a>
       <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
-        <aside className="hidden bg-forest-900 lg:block">
+        <aside className="hidden border-r border-line bg-mist lg:block">
           <div className="sticky top-0 h-screen"><Sidebar /></div>
         </aside>
 
         {drawer && (
           <div className="fixed inset-0 z-40 lg:hidden">
-            <div className="absolute inset-0 bg-forest-950/50" onClick={() => setDrawer(false)} />
+            <div className="absolute inset-0 bg-forest-950/40" onClick={() => setDrawer(false)} />
             <div className="absolute inset-y-0 left-0 w-72">
               <Sidebar onNavigate={() => setDrawer(false)} />
-              <button className="absolute top-5 right-3 rounded p-1 text-white" onClick={() => setDrawer(false)} aria-label="Close menu">
+              <button className="absolute top-5 right-3 rounded p-1 text-ink" onClick={() => setDrawer(false)} aria-label="Close menu">
                 <X size={20} />
               </button>
             </div>

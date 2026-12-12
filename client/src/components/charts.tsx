@@ -4,7 +4,7 @@ import {
 import { formatMoney, monthLabel } from '../lib/format';
 import type { CategorySlice, TrendPoint } from '../lib/types';
 
-const C = { leaf: '#2e8b57', coral: '#d9534f', forest: '#123c2f', saffron: '#f2a93b', grid: '#e6ece8', muted: '#5f6f69', mint: '#dfeae4' };
+const C = { leaf: '#2e8b57', coral: '#d9534f', forest: '#2f8475', saffron: '#c98a2e', grid: '#e1ece9', muted: '#5b716d', mint: '#2f8475' };
 const axis = { fontSize: 12, fill: C.muted };
 
 function MoneyTooltip({ active, payload, label, currency, labelFormat }: any) {
@@ -46,7 +46,7 @@ export function PaceChart({
             <stop offset="100%" stopColor={C.mint} stopOpacity={0} />
           </linearGradient>
         </defs>
-        <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#dfeae4aa' }} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={24} />
+        <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#5b716d' }} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={24} />
         <YAxis hide domain={[0, max]} />
         <Tooltip content={<MoneyTooltip currency={currency} labelFormat={(d: number) => `Day ${d}`} />} />
         {budget && <ReferenceLine y={budget} stroke={C.saffron} strokeDasharray="5 5" strokeOpacity={0.9} label={{ value: 'Budget', position: 'insideTopRight', fill: C.saffron, fontSize: 11 }} />}
@@ -64,7 +64,7 @@ export function TrendChart({ data, currency, height = 260 }: { data: TrendPoint[
         <CartesianGrid vertical={false} stroke={C.grid} />
         <XAxis dataKey="month" tickFormatter={(m) => monthLabel(m, 'short')} tick={axis} axisLine={false} tickLine={false} />
         <YAxis tickFormatter={(v) => formatMoney(v, '', { compact: true }).trim()} tick={axis} axisLine={false} tickLine={false} width={48} />
-        <Tooltip cursor={{ fill: '#eef4f0' }} content={<MoneyTooltip currency={currency} labelFormat={(m: string) => monthLabel(m)} />} />
+        <Tooltip cursor={{ fill: '#eaf5f2' }} content={<MoneyTooltip currency={currency} labelFormat={(m: string) => monthLabel(m)} />} />
         <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 13 }} />
         <Bar dataKey="income" name="Income" fill={C.leaf} radius={[4, 4, 0, 0]} maxBarSize={28} />
         <Bar dataKey="expense" name="Expenses" fill={C.coral} radius={[4, 4, 0, 0]} maxBarSize={28} />
@@ -115,7 +115,7 @@ export function DailyBars({ data, currency }: { data: { day: number; total: numb
         <CartesianGrid vertical={false} stroke={C.grid} />
         <XAxis dataKey="day" tick={axis} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={16} />
         <YAxis tickFormatter={(v) => formatMoney(v, '', { compact: true }).trim()} tick={axis} axisLine={false} tickLine={false} width={48} />
-        <Tooltip cursor={{ fill: '#eef4f0' }} content={<MoneyTooltip currency={currency} labelFormat={(d: number) => `Day ${d}`} />} />
+        <Tooltip cursor={{ fill: '#eaf5f2' }} content={<MoneyTooltip currency={currency} labelFormat={(d: number) => `Day ${d}`} />} />
         <Bar dataKey="total" name="Spent" fill={C.forest} radius={[3, 3, 0, 0]} maxBarSize={14} />
       </BarChart>
     </ResponsiveContainer>

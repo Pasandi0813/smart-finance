@@ -77,33 +77,33 @@ export default function Dashboard() {
       ) : (
         <>
           {/* Signature band: money left + spending pace */}
-          <section className="overflow-hidden rounded-2xl bg-forest-900 text-white">
+          <section className="overflow-hidden rounded-2xl bg-band text-ink">
             <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-10">
               <div className="flex flex-col justify-between gap-6">
                 {overall ? (
                   <div>
-                    <p className="text-sm text-forest-100/70">{overall.remaining >= 0 ? 'Left to spend' : 'Over budget by'} in {monthLabel(month, 'long').split(' ')[0]}</p>
-                    <p className={clsx('num mt-1 font-display text-[44px] leading-none font-semibold', overall.remaining >= 0 ? 'text-saffron' : 'text-[#ff8f8b]')}>
+                    <p className="text-sm text-muted">{overall.remaining >= 0 ? 'Left to spend' : 'Over budget by'} in {monthLabel(month, 'long').split(' ')[0]}</p>
+                    <p className={clsx('num mt-1 font-display text-[44px] leading-none font-semibold', overall.remaining >= 0 ? 'text-forest-900' : 'text-coral')}>
                       {formatMoney(Math.abs(overall.remaining), currency)}
                     </p>
-                    <p className="num mt-2 text-sm text-forest-100/70">
+                    <p className="num mt-2 text-sm text-muted">
                       {formatMoney(overall.spent, currency)} spent of {formatMoney(overall.amount, currency)}
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <p className="text-sm text-forest-100/70">Net this month</p>
-                    <p className={clsx('num mt-1 font-display text-[44px] leading-none font-semibold', data.summary.net >= 0 ? 'text-saffron' : 'text-[#ff8f8b]')}>
+                    <p className="text-sm text-muted">Net this month</p>
+                    <p className={clsx('num mt-1 font-display text-[44px] leading-none font-semibold', data.summary.net >= 0 ? 'text-forest-900' : 'text-coral')}>
                       {formatMoney(data.summary.net, currency, { sign: true })}
                     </p>
-                    <Link to="/budgets" className="mt-3 inline-block text-sm text-forest-100 underline underline-offset-4 hover:text-white">
+                    <Link to="/budgets" className="mt-3 inline-block text-sm text-forest-700 underline underline-offset-4 hover:text-forest-800">
                       Set a monthly budget to see what's left
                     </Link>
                   </div>
                 )}
                 {isCurrent && data.forecast.daysElapsed < data.forecast.daysInMonth && (
-                  <p className="text-sm text-forest-100/80">
-                    At this pace you'll spend about <span className="num font-semibold text-white">{formatMoney(Math.round(data.forecast.projected), currency)}</span> by month end
+                  <p className="text-sm text-ink/80">
+                    At this pace you'll spend about <span className="num font-semibold text-ink">{formatMoney(Math.round(data.forecast.projected), currency)}</span> by month end
                     {overall && (data.forecast.projected > overall.amount ? ' — above your budget.' : ' — within budget.')}
                   </p>
                 )}
@@ -112,17 +112,17 @@ export default function Dashboard() {
                 <PaceChart daily={data.daily} budget={overall?.amount ?? null} projected={data.forecast.projected} daysElapsed={data.forecast.daysElapsed} currency={currency} />
               </div>
             </div>
-            <dl className="grid grid-cols-2 border-t border-white/10 sm:grid-cols-4">
+            <dl className="grid grid-cols-2 border-t border-forest-900/10 sm:grid-cols-4">
               {[
                 { label: 'Income', value: formatMoney(data.summary.income, currency), sub: <Change value={data.summary.change.income} /> },
                 { label: 'Expenses', value: formatMoney(data.summary.expense, currency), sub: <Change value={data.summary.change.expense} invert /> },
-                { label: 'Net savings', value: formatMoney(data.summary.net, currency, { sign: true }), sub: <span className="text-xs text-forest-100/60">income minus expenses</span> },
-                { label: 'Savings rate', value: data.summary.savingsRate === null ? '—' : `${data.summary.savingsRate}%`, sub: <span className="text-xs text-forest-100/60">target 20% or more</span> },
+                { label: 'Net savings', value: formatMoney(data.summary.net, currency, { sign: true }), sub: <span className="text-xs text-muted">income minus expenses</span> },
+                { label: 'Savings rate', value: data.summary.savingsRate === null ? '—' : `${data.summary.savingsRate}%`, sub: <span className="text-xs text-muted">target 20% or more</span> },
               ].map((s, i) => (
-                <div key={s.label} className={clsx('px-6 py-4 sm:px-8', i % 2 && 'border-l border-white/10', i >= 2 && 'border-t border-white/10 sm:border-t-0', i === 2 && 'sm:border-l')}>
-                  <dt className="text-xs text-forest-100/60">{s.label}</dt>
-                  <dd className="num mt-0.5 font-display text-xl font-semibold text-white">{s.value}</dd>
-                  <dd className="mt-0.5 [&_.text-leaf]:text-[#7fd6a3] [&_.text-coral]:text-[#ff9c98]">{s.sub}</dd>
+                <div key={s.label} className={clsx('px-6 py-4 sm:px-8', i % 2 && 'border-l border-forest-900/10', i >= 2 && 'border-t border-forest-900/10 sm:border-t-0', i === 2 && 'sm:border-l')}>
+                  <dt className="text-xs text-muted">{s.label}</dt>
+                  <dd className="num mt-0.5 font-display text-xl font-semibold text-ink">{s.value}</dd>
+                  <dd className="mt-0.5">{s.sub}</dd>
                 </div>
               ))}
             </dl>
