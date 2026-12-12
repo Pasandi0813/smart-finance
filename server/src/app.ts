@@ -6,7 +6,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
-import { rateLimit } from 'express-rate-limit';
+import { createLimiter } from './middleware/rateLimit.js';
 import { env, isProd } from './config/env.js';
 import { pool } from './db/pool.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
@@ -35,7 +35,7 @@ export function createApp() {
   // General API rate limit (per IP) to blunt abuse.
   app.use(
     '/api',
-    rateLimit({ windowMs: 15 * 60 * 1000, limit: env.NODE_ENV === 'test' ? 100_000 : 600, standardHeaders: 'draft-8', legacyHeaders: false }),
+    createLimiter({ windowMs: 15 * 60 * 1000, limit: env.NODE_ENV === 'test' ? 100_000 : 600 }),
   );
 
   app.get('/api/health', async (_req, res) => {

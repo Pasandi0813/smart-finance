@@ -72,12 +72,17 @@ export async function seed() {
     tx.push(['expense', 'Shopping', 28500, 'New headphones', `${thisMonth}-${today.slice(8, 10)}`]);
 
     const valid = tx.filter((t) => t[4] <= today);
-    for (const [type, category, amount, description, date] of valid) {
-      await client.query(
-        'INSERT INTO transactions (user_id, category_id, type, amount, description, date) VALUES ($1, $2, $3, $4, $5, $6)',
-        [uid, cat(category), type, amount, description, date],
-      );
-    }
+    // One multi-row INSERT instead of one query per row (much faster over a network).
+    const params: unknown[] = [];
+    const rowsSql = valid.map(([type, category, amount, description, date], i) => {
+      params.push(uid, cat(category), type, amount, description, date);
+      const b = i * 6;
+      return `($${b + 1}, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6})`;
+    });
+    await client.query(
+      `INSERT INTO transactions (user_id, category_id, type, amount, description, date) VALUES ${rowsSql.join(', ')}`,
+      params,
+    );
 
     // Budgets for the current and previous month
     for (const m of [shiftMonth(thisMonth, -1), thisMonth]) {

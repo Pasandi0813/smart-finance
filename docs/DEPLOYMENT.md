@@ -149,6 +149,20 @@ Interview talking point: the same Express app runs as a long-running server (Ren
 
 ---
 
+## Alternative — Deploy on Netlify (no card, no phone)
+
+The repo also contains `netlify.toml` and `netlify/functions/api.cjs`, which run the same Express app as a Netlify Function (via `serverless-http`) and serve the React build as static files.
+
+1. Sign up at https://app.netlify.com/signup with **GitHub**.
+2. **Add new project → Import an existing project → GitHub**, and pick `smart-finance`.
+3. Leave the build settings as detected (they come from `netlify.toml`).
+4. Add environment variables: `DATABASE_URL`, `JWT_SECRET` (32+ random characters), `NODE_ENV=production`, `DATABASE_SSL=true`, `SEED_DEMO=true`.
+5. Click **Deploy**. Your site appears at `https://<name>.netlify.app`.
+
+Note: Netlify runs free functions in the US, so each request travels to the Singapore database and back. Expect about 1–2 seconds per page. A database in a US region would be faster.
+
+---
+
 ## Part 5 — Turn on Claude-powered insights (optional)
 
 1. Create an API key at https://console.anthropic.com (API usage is billed separately from Claude subscriptions; add a small credit and set a spending limit).

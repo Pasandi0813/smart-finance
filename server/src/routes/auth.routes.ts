@@ -1,7 +1,7 @@
 import { Router, type Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { rateLimit } from 'express-rate-limit';
+import { createLimiter } from '../middleware/rateLimit.js';
 import { query, withTransaction } from '../db/pool.js';
 import { parse } from '../middleware/validate.js';
 import { AUTH_COOKIE, requireAuth, signToken, userId } from '../middleware/auth.js';
@@ -12,11 +12,9 @@ import { env, isProd } from '../config/env.js';
 const router = Router();
 
 // Slow down brute-force password guessing: max 10 attempts per 15 minutes per IP.
-const authLimiter = rateLimit({
+const authLimiter = createLimiter({
   windowMs: 15 * 60 * 1000,
   limit: env.NODE_ENV === 'test' ? 1000 : 10,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
   message: { error: 'Too many attempts. Please wait a few minutes and try again.' },
 });
 

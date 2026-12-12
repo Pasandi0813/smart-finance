@@ -8,7 +8,13 @@ import { pool } from './pool.js';
  * Each .sql file in /migrations runs once, in filename order, inside a transaction.
  * Applied files are recorded in the schema_migrations table.
  */
-const migrationsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../migrations');
+// Look in a few places so this also works when the code is bundled for serverless hosts.
+const migrationsDir =
+  [
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../migrations'),
+    path.resolve(process.cwd(), 'server/migrations'),
+    path.resolve(process.cwd(), 'migrations'),
+  ].find((dir) => fs.existsSync(dir)) ?? path.resolve(process.cwd(), 'server/migrations');
 
 export async function migrate(log = true) {
   await pool.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
